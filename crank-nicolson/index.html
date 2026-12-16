@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crank–Nicolson</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <div>
+        <p class="kicker">Bir boyutlu ısı denklemi</p>
+        <h1>Crank–Nicolson</h1>
+        <p class="lead">
+          u(x, t) = e<sup>−π²t</sup> sin(πx) + x.
+          Sol sınır 0, sağ sınır 1. İç düğümler Thomas algoritması ile çözülür.
+        </p>
+      </div>
+      <p class="error-pill">
+        <span>En büyük mutlak hata, t = 0.2</span>
+        <strong>1.270882e-04</strong>
+      </p>
+    </header>
+
+    <ul class="stats">
+      <li><dl><dt>L</dt><dd>1</dd></dl></li>
+      <li><dl><dt>T</dt><dd>0.2</dd></dl></li>
+      <li><dl><dt>alpha</dt><dd>1</dd></dl></li>
+      <li><dl><dt>r</dt><dd>2.000000e+00</dd></dl></li>
+      <li><dl><dt>nx</dt><dd>40</dd></dl></li>
+      <li><dl><dt>nt</dt><dd>80</dd></dl></li>
+      <li><dl><dt>dx</dt><dd>2.500000e-02</dd></dl></li>
+      <li><dl><dt>dt</dt><dd>2.500000e-03</dd></dl></li>
+    </ul>
+
+    <section class="panel">
+      <h2>t = 0.2 çözümü</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>x</th>
+              <th>Sayısal</th>
+              <th>Tam</th>
+              <th>Hata</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0.0000</td>
+              <td>0.000000e+00</td>
+              <td>0.000000e+00</td>
+              <td class="zero">0.000000e+00</td>
+            </tr>
+            <tr>
+              <td>0.1000</td>
+              <td>1.429652e-01</td>
+              <td>1.429259e-01</td>
+              <td class="err">3.927240e-05</td>
+            </tr>
+            <tr>
+              <td>0.2000</td>
+              <td>2.817246e-01</td>
+              <td>2.816499e-01</td>
+              <td class="err">7.470054e-05</td>
+            </tr>
+            <tr>
+              <td>0.3000</td>
+              <td>4.124843e-01</td>
+              <td>4.123815e-01</td>
+              <td class="err">1.028165e-04</td>
+            </tr>
+            <tr>
+              <td>0.4000</td>
+              <td>5.322332e-01</td>
+              <td>5.321123e-01</td>
+              <td class="err">1.208680e-04</td>
+            </tr>
+            <tr>
+              <td>0.5000</td>
+              <td>6.390382e-01</td>
+              <td>6.389111e-01</td>
+              <td class="err">1.270882e-04</td>
+            </tr>
+            <tr>
+              <td>0.6000</td>
+              <td>7.322332e-01</td>
+              <td>7.321123e-01</td>
+              <td class="err">1.208680e-04</td>
+            </tr>
+            <tr>
+              <td>0.7000</td>
+              <td>8.124843e-01</td>
+              <td>8.123815e-01</td>
+              <td class="err">1.028165e-04</td>
+            </tr>
+            <tr>
+              <td>0.8000</td>
+              <td>8.817246e-01</td>
+              <td>8.816499e-01</td>
+              <td class="err">7.470054e-05</td>
+            </tr>
+            <tr>
+              <td>0.9000</td>
+              <td>9.429652e-01</td>
+              <td>9.429259e-01</td>
+              <td class="err">3.927240e-05</td>
+            </tr>
+            <tr>
+              <td>1.0000</td>
+              <td>1.000000e+00</td>
+              <td>1.000000e+00</td>
+              <td class="zero">0.000000e+00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel figure">
+      <h2>Sayısal çözüm ve mutlak hata</h2>
+      <img src="cozum.png" alt="Dört zaman adımında sayısal çözüm ve t = 0.2 mutlak hata grafiği">
+      <ul class="legend">
+        <li><i class="swatch t0"></i>t = 0.000</li>
+        <li><i class="swatch t1"></i>t = 0.050</li>
+        <li><i class="swatch t2"></i>t = 0.100</li>
+        <li><i class="swatch t3"></i>t = 0.200</li>
+        <li><i class="swatch exact"></i>tam çözüm</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
